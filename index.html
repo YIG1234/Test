@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a12"><title>Y.I.G AI — Intelligent Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-logo">Y<span>.</span>I<span>.</span>G</div><div><b>Y.I.G AI</b><small>INTELLIGENT WORKSPACE</small></div></div>
+ <button class="new-chat" id="newChat">＋　محادثة جديدة</button>
+ <div class="nav-label">القائمة الرئيسية</div>
+ <button class="nav-item selected" data-view="chat">◈　المساعد الذكي</button>
+ <button class="nav-item" data-view="images">✧　استوديو الوسائط</button>
+ <button class="nav-item" data-view="studio">〈/〉　استوديو الأكواد</button>
+ <button class="nav-item" data-view="files">▤　ملفاتي ومشاريعي</button>
+ <button class="nav-item" data-view="tasks">◷　المهام المجدولة</button>
+ <button class="nav-item" data-view="features">✦　كل الميزات الـ26</button>
+ <button class="nav-item" data-view="settings">⚙　الإعدادات والتخصيص</button>
+ <div class="nav-label">المحادثات السابقة</div><div class="history" id="historyList"><span class="muted">لا توجد محادثات بعد</span></div>
+ <div class="sidebar-bottom"><div class="user-card"><div class="avatar">Y</div><div class="user-info"><b id="userName">ضيف</b><small id="userEmail">وضع محلي</small></div></div><div class="version">Y.I.G AI <span>v5.0</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="top-brand"><span class="live-dot"></span><b>Y.I.G AI</b><span class="model-label">HYBRID AI WORKSPACE</span></div><div class="top-actions"><span id="status" class="cloud-status">● جاهز</span><button class="icon-btn" id="quickSettings">⚙</button></div></header>
+<section class="view active" id="chatView">
+ <div class="chat-scroll" id="chatScroll"><div class="welcome" id="welcome"><div class="hero-orb"><span>Y</span><i></i></div><div class="overline">YOUR INTELLIGENT GUIDE</div><h1>فكّر بشكل أكبر مع <em>Y.I.G AI</em></h1><p>مساحة عمل ذكية قابلة للتخصيص. اربط خادم الذكاء الاصطناعي لتفعيل الردود السحابية والبحث المباشر.</p><div class="quick-grid">
+ <button class="quick" data-prompt="اشرح لي موضوعاً معقداً بطريقة بسيطة وأمثلة"><span>◉</span><b>اشرح أي موضوع</b><small>تعلم وفهم أسرع</small></button>
+ <button class="quick" data-prompt="ساعدني في كتابة كود احترافي واشرحه"><span>〈/〉</span><b>برمجة وكتابة كود</b><small>حلول تقنية</small></button>
+ <button class="quick" data-prompt="حلل الملف المرفق واستخرج أهم النقاط"><span>▤</span><b>تحليل الملفات</b><small>استخراج وتلخيص</small></button>
+ <button class="quick" data-prompt="اقترح خطة عمل منظمة لهذه الفكرة"><span>✦</span><b>تخطيط الأفكار</b><small>خطوات واضحة</small></button>
+ </div></div><div id="messages" class="messages"></div></div>
+ <div class="composer-wrap"><div class="attachments" id="attachments"></div><form id="chatForm" class="composer"><label class="attach-btn" for="fileInput">＋</label><input type="file" id="fileInput" hidden multiple accept="image/*,audio/*,video/*,.pdf,.txt,.md,.csv,.json,.html,.css,.js,.py"><textarea id="messageInput" rows="1" placeholder="اسأل Y.I.G AI أي حاجة..."></textarea><button type="button" class="tool-btn" id="voiceInput" title="إملاء صوتي">🎙</button><button type="submit" class="send-btn">↑</button></form><div class="composer-tools"><label class="toggle"><input type="checkbox" id="webToggle"> بحث الويب (يتطلب ربط خادم)</label><span class="hint">Enter للإرسال · Shift+Enter لسطر جديد</span></div></div>
+</section>
+<section class="view tool-view" id="imagesView"><div class="tool-panel"><div class="tool-icon">✧</div><div class="overline">CREATIVE STUDIO</div><h1>استوديو <em>الوسائط</em></h1><p>إدارة طلبات الصور والفيديو والصوت. التوليد الفعلي يحتاج ربط مزود وسائط عبر الخادم.</p><textarea id="mediaPrompt" class="image-prompt" placeholder="اكتب وصف الصورة أو الفيديو أو الصوت..."></textarea><div class="row"><select id="mediaType"><option>صورة</option><option>فيديو</option><option>صوت</option></select><button class="primary-btn" id="mediaRequest">تجهيز الطلب</button></div><div id="mediaResult" class="file-library"></div></div></section>
+<section class="view tool-view" id="studioView"><div class="studio-panel"><div class="overline">BUILD & PREVIEW</div><h1>استوديو <em>الأكواد</em></h1><p>اكتب HTML وCSS وJavaScript وشغّل معاينة معزولة داخل المتصفح.</p><div class="code-grid"><label>HTML<textarea id="htmlCode" class="code-editor"><main class="card"><h1>Hello, Y.I.G!</h1><p>My first web app.</p><button onclick="document.querySelector('p').textContent='It works!'">Click me</button></main></textarea></label><label>CSS<textarea id="cssCode" class="code-editor">body{font-family:Arial;background:#0b1020;color:#fff;display:grid;place-items:center;min-height:90vh}.card{text-align:center;padding:40px;border:1px solid #50dfff;border-radius:20px}button{padding:10px 18px;border:0;border-radius:9px;background:#5ce5ff}</textarea></label><label>JavaScript<textarea id="jsCode" class="code-editor">console.log('Hello from Y.I.G AI');</textarea></label></div><div class="studio-actions"><button class="primary-btn" id="runCode">▶ تشغيل المعاينة</button><button class="secondary-btn" id="downloadCode">↓ تحميل HTML</button></div><iframe id="codePreview" title="معاينة الكود" sandbox="allow-scripts" class="preview-frame"></iframe></div></section>
+<section class="view tool-view" id="filesView"><div class="tool-panel"><div class="tool-icon">▤</div><h1>ملفاتي <em>ومشاريعي</em></h1><p>الملفات التي تختارها تُقرأ محلياً في هذه النسخة. لا يتم رفعها تلقائياً.</p><div id="fileLibrary" class="file-library">لا توجد ملفات مضافة.</div><button class="secondary-btn" id="exportChat">تصدير المحادثة الحالية</button></div></section>
+<section class="view tool-view" id="tasksView"><div class="tool-panel"><div class="tool-icon">◷</div><h1>المهام <em>المجدولة</em></h1><p>تذكيرات محلية داخل هذا المتصفح؛ لا تعمل عند إغلاق المتصفح إلا إذا رُبطت بخدمة خلفية.</p><div class="task-form"><input id="taskText" placeholder="اسم التذكير"><input id="taskTime" type="datetime-local"><button class="primary-btn" id="addTask">إضافة تذكير</button></div><div id="taskList" class="file-library"></div></div></section>
+<section class="view tool-view" id="featuresView"><div class="tool-panel wide"><div class="overline">Y.I.G AI FEATURE MAP</div><h1>الميزات <em>الـ26</em></h1><p>المتاح محلياً يعمل مباشرة، وما يحتاج خادماً موضح بوضوح.</p><div class="feature-grid" id="featureGrid"></div></div></section>
+<section class="view tool-view" id="settingsView"><div class="tool-panel"><div class="tool-icon">⚙</div><h1>الإعدادات <em>والتخصيص</em></h1><div class="settings-box"><label>لون الواجهة <input type="color" id="accentColor" value="#54e6ff"></label><label>سرعة قراءة الرد <select id="speechRate"><option value=".8">بطيئة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option><option value="1.5">سريعة جداً</option></select></label><label>فلتر الردود <select id="replyStyle"><option value="balanced">متوازن</option><option value="short">مختصر</option><option value="detailed">مفصل</option></select></label><label>رابط خادم الذكاء الاصطناعي <input id="endpoint" type="url" placeholder="https://your-domain.com/api/chat"></label><button class="primary-btn" id="saveSettings">حفظ الإعدادات</button><p class="modal-note">لا تضع مفاتيح API السرية في الواجهة. يجب أن يحتفظ بها الخادم فقط.</p></div></div></section>
+</main></div><div id="toast" class="toast"></div>
+</body></html>
